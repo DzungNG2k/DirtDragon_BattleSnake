@@ -1,0 +1,32 @@
+        current_field = start_field
+        queue.put(current_field, 0)
+        came_from[current_field] = (None, None)
+        cost_so_far[current_field] = 0
+
+        while not queue.empty():
+            current_field: Position = queue.get()
+            if current_field == search_field:
+                break
+            for neighbor in DirectionUtil.neighbor_positions(current_field):
+                if board.is_out_of_bounds(neighbor):
+                    continue
+                object_at_field = grid_map.get_value_at_position(neighbor)
+                if object_at_field not in (Occupant.EMPTY, Occupant.FOOD):
+                    continue
+                new_cost = cost_so_far[current_field] + 1
+                if neighbor not in cost_so_far or new_cost < cost_so_far[neighbor]:
+                    cost_so_far[neighbor] = new_cost
+                    priority = new_cost + abs(neighbor.x - search_field.x) + abs(neighbor.y - search_field.y)
+                    queue.put(neighbor, priority)
+                    came_from[neighbor] = (current_field, DirectionUtil.get_direction(current_field, neighbor))
+        if search_field not in came_from:
+            return None, None                
+        curr: Optional[Position] = search_field
+        path = []
+        while curr != start_field:
+            prev, direction = came_from[curr]
+            path.append((curr, direction))
+            curr = prev
+
+        cost = cost_so_far[search_field]
+        path.reverse()    
