@@ -16,10 +16,10 @@ from environment.Battlesnake.model.Snake import Snake
 from environment.Battlesnake.util.kl_priority_queue import KLPriorityQueue
 
 ENEMY_HEAD_PENALTY = 8  # Penalty for moving into a cell adjacent to an enemy head
-TOUCHING_MAYBE = 5 # Penalty ratio for moving near wall or snake body, but not into it. This is a "maybe" collision, because the snake may move away next turn.
+TOUCHING_MAYBE = 3 # Penalty ratio for moving near wall or snake body, but not into it. This is a "maybe" collision, because the snake may move away next turn.
 LOVESPACE = 3 # This is our burrow.
-CENTER = 2 # Score for moving towards the center of the board. This is a "maybe" collision, because the snake may move away next turn.
-HUNGRY = 80 
+CENTER = 1 # Score for moving towards the center of the board. This is a "maybe" collision, because the snake may move away next turn.
+HUNGRY = 90 
 class KILabAgent(BaseAgent):
     def get_name(self):
         return "Dirt DRAGON"
